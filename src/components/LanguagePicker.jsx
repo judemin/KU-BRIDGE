@@ -40,7 +40,6 @@ export default function LanguagePicker() {
         aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? "language-dialog" : undefined}
         onClick={() => { setQuery(""); setOpen(true); }}>
         <RouteIcon name="globe" size={17} /><span lang={lang}>{label}</span>
-        <span aria-hidden="true">⌄</span>
       </button>
       {open && createPortal(
         <div className="language-backdrop" onClick={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
