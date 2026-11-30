@@ -200,6 +200,7 @@ test("account forms and recovery states", async (t) => {
           ["ja", "日本語"],
           ["en", "English"],
         ]) {
+          await click(document.querySelector(".language-trigger"));
           await click(
             document.querySelector(`button[aria-label="Language ${label}"]`),
           );

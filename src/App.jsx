@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import { AppContext } from "./context.jsx";
 import translations from "./i18n.js";
+import { validLocale } from "./languages.js";
 import {
   AUDIENCES,
   CATEGORIES,
@@ -74,7 +75,7 @@ export default function App({
   const route = useMemo(() => parseLocation(location), [location]);
   const { page, params } = route;
   const [locale, setLocale] = usePersonalState("locale", "en", (value) =>
-    ["ko", "en", "zh", "ja"].includes(value),
+    validLocale(value),
   );
   const lang = locale;
   const tx = (key) => translations[lang][key] || translations.en[key] || key;

@@ -1,18 +1,16 @@
 import React, { useState } from "react";
-import { LANGUAGES } from "../config.js";
+import LanguagePicker from "./LanguagePicker.jsx";
 import { useApp } from "../context.jsx";
 import RouteIcon from "./RouteIcon.jsx";
 import PageLink from "./PageLink.jsx";
 export default function Header() {
   const {
     tx,
-    lang,
     page,
     navigate,
     saved,
     mobileMenu,
     setMobileMenu,
-    setLocale,
     auth,
     authService,
   } = useApp();
@@ -72,30 +70,7 @@ export default function Header() {
           ))}
         </nav>
         <div className="language-control">
-          <RouteIcon name="globe" size={17} />
-          <div className="language-buttons">
-            {LANGUAGES.map(([code, label]) => (
-              <button
-                key={code}
-                className={lang === code ? "active" : ""}
-                onClick={() => setLocale(code)}
-                aria-label={"Language " + label}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <select
-            aria-label={tx("locale")}
-            value={lang}
-            onChange={(e) => setLocale(e.target.value)}
-          >
-            {LANGUAGES.map(([code, label]) => (
-              <option value={code} key={code}>
-                {label}
-              </option>
-            ))}
-          </select>
+          <LanguagePicker />
         </div>
         <div className="header-account">
           <PageLink

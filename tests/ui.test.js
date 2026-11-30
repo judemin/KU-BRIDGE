@@ -4,6 +4,7 @@ import { JSDOM } from "jsdom";
 import React, { act } from "react";
 import { createServer } from "vite";
 import translations from "../src/i18n.js";
+import { LANGUAGES } from "../src/languages.js";
 import { RESOURCES } from "../src/data.js";
 
 test("React application interactions", async (t) => {
@@ -76,7 +77,7 @@ test("React application interactions", async (t) => {
     };
     await mount();
 
-    await t.test("home, four languages and accessible headings", async () => {
+    await t.test("home, ten languages and accessible headings", async () => {
       assert.equal(document.querySelectorAll(".hero .resource-card").length, 0);
       assert.ok(document.querySelector(".hero-search"));
       assert.equal(
@@ -84,10 +85,11 @@ test("React application interactions", async (t) => {
         3,
       );
       assert.equal(document.querySelectorAll(".issue-card").length, 5);
-      for (const locale of ["ko", "zh", "ja", "en"]) {
+      for (const [locale, label] of [...LANGUAGES.filter(([code]) => code !== "en"), LANGUAGES[0]]) {
+        await click(document.querySelector(".language-trigger"));
         await click(
           document.querySelector(
-            `button[aria-label="Language ${{ ko: "한국어", zh: "简体中文", ja: "日本語", en: "English" }[locale]}"]`,
+            `button[aria-label="Language ${label}"]`,
           ),
         );
         assert.equal(

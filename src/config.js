@@ -1,9 +1,4 @@
-export const LANGUAGES = [
-  ["en", "English"],
-  ["zh", "简体中文"],
-  ["ja", "日本語"],
-  ["ko", "한국어"],
-];
+export { LANGUAGES } from "./languages.js";
 export const ISSUE_CARDS = [
   {
     id: "class",

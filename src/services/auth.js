@@ -9,6 +9,7 @@ import {
   validUserId,
 } from "../communityConfig.js";
 import { cleanupCommunityAccount } from "./community.js";
+import { validLocale } from "../languages.js";
 
 export function authErrorKey(error) {
   const code = typeof error === "string" ? error : error?.code;
@@ -179,7 +180,7 @@ export function createAuthService({
     if (auth.currentUser?.uid !== user.uid) fail("auth/session-changed");
   };
   const language = (auth, locale) => {
-    auth.languageCode = ["en", "ko", "zh", "ja"].includes(locale)
+    auth.languageCode = validLocale(locale)
       ? locale
       : "en";
   };
@@ -195,7 +196,7 @@ export function createAuthService({
     const { db, dbSdk: d } = await connectDb();
     const { locale, studentType, preferredRoom } = preferences;
     if (
-      !["en", "ko", "zh", "ja"].includes(locale) ||
+      !validLocale(locale) ||
       !["all", "u", "g", "e", "l"].includes(studentType) ||
       !/^(global|anglophone|country-[a-z]{2})$/.test(preferredRoom)
     )

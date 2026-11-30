@@ -20,6 +20,7 @@ import {
   setLogLevel,
 } from "firebase/firestore";
 import { RESOURCES } from "../../src/data.js";
+import { LOCALES } from "../../src/languages.js";
 
 const address = process.env.FIRESTORE_EMULATOR_HOST;
 // Permission-denied writes below are expected assertions, not application errors.
@@ -145,6 +146,15 @@ test("another user's profile, bookmark and checklist are isolated", async () => 
     }),
   );
   await assertFails(getDocs(collection(store, "users/bob/saved")));
+});
+test("all supported interface languages can be saved and unknown locales are rejected", async () => {
+  const store = db();
+  const ref = doc(store, "users/alice");
+  for (const locale of LOCALES) {
+    await assertSucceeds(updateDoc(ref, { locale, updatedAt: serverTimestamp() }));
+    assert.equal((await getDoc(ref)).data().locale, locale);
+  }
+  await assertFails(updateDoc(ref, { locale: "unsupported", updatedAt: serverTimestamp() }));
 });
 test("profile creation validates required fields, values and server timestamps", async () => {
   const store = db("new-member");

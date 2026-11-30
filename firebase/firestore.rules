@@ -85,7 +85,7 @@ service cloud.firestore {
       return data.keys().hasAll(['locale', 'studentType', 'preferredRoom', 'createdAt', 'updatedAt'])
         && data.keys().hasOnly(['locale', 'studentType', 'preferredRoom', 'createdAt', 'updatedAt', 'userId', 'nationality'])
         && sharedIdentity(data)
-        && data.locale in ['en', 'ko', 'zh', 'ja']
+        && data.locale in ['en', 'ko', 'zh', 'ja', 'vi', 'mn', 'uz', 'ne', 'my', 'bn']
         && data.studentType in ['all', 'u', 'g', 'e', 'l']
         && data.preferredRoom is string
         && (data.preferredRoom in ['global','anglophone'] || data.preferredRoom.matches('^country-[a-z]{2}$'))

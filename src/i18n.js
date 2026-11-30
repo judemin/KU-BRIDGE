@@ -1,6 +1,13 @@
 import authCopy from "./authCopy.js";
 import communityCopy from "./communityCopy.js";
 import interfaceCopy from "./interfaceCopy.js";
+import { expandedCopy } from "./expandedCopy.js";
+import "./expandedAccountCopy.js";
+import "./southAsiaCopy.js";
+import "./southAsiaAccountCopy.js";
+import "./expandedCommunityCopy.js";
+import { languageCopy } from "./languageCopy.js";
+import { inquiryCopy } from "./inquiryCopy.js";
 // Locale dictionary. Translations are informational, not official university translations.
 const rows = `brand|건국대 유학생 생활 안내|Konkuk international student guide|建国大学留学生指南|建国大学 留学生ガイド
 subbrand|건국대학교 서울캠퍼스 독립 안내 서비스|Independent guide for Konkuk University Seoul Campus|建国大学首尔校区独立信息指南|建国大学ソウルキャンパス非公式ガイド
@@ -155,4 +162,12 @@ for (const locale of Object.keys(translations))
     communityCopy[locale],
     interfaceCopy[locale],
   );
+Object.assign(translations, expandedCopy);
+for (const [locale, template] of Object.entries(inquiryCopy)) translations[locale].askTemplateText = template;
+for (const [locale, values] of Object.entries(languageCopy)) {
+  const [chooseLanguage, searchLanguage, searchLanguageHint, noLanguages] = values;
+  Object.assign(translations[locale], { chooseLanguage, searchLanguage, searchLanguageHint, noLanguages });
+  // University and product names remain untranslated.
+  if (expandedCopy[locale]) translations[locale].heroEyebrow = translations.en.heroEyebrow;
+}
 export default translations;

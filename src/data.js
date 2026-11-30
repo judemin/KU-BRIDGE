@@ -1,3 +1,4 @@
+import { topicTitles } from "./expandedTopics.js";
 // Independently reconstructed navigation data. Not an export of the previously deployed KU Bridge.
 // The "direct" tag indicates that the named subject was mentioned in the cited KU document,
 // NOT that applications are currently open or eligibility is guaranteed.
@@ -74,7 +75,7 @@ const TOPICS = [
 ['future','career','u,g','graduating','wein','path','진로 / 취업 프로그램 탐색','Explore career support','就业与职业规划支持','キャリア・就職支援']
 ];
 export const RESOURCES=TOPICS.map(([id,category,audience,stage,source,kind,ko,en,zh,ja])=>({
-  id,category,audience:audience.split(','),stage,source,kind,title:{ko,en,zh,ja}
+  id,category,audience:audience.split(','),stage,source,kind,title:{ko,en,zh,ja,...topicTitles[id]}
 }));
 export const CATEGORIES=['all','academics','administration','funding','living','community','career'];
 export const AUDIENCES=['all','u','g','e','l'];

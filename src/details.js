@@ -1,3 +1,4 @@
+import { topicDescriptions, topicActions } from "./expandedTopics.js";
 // KU Bridge independently authored content. Discovery summaries, not official translations.
 // Data line format: id | ko | en | zh-Hans | ja. Every entry has an individual
 // summary and an individual next action in all four languages.
@@ -107,4 +108,4 @@ function readRows(input, label){
  return data;
 }
 const actions=readRows(nextSteps,'action');
-export const DETAILS=Object.fromEntries(Object.entries(readRows(summaries,'summary')).map(([id,description])=>[id,{description,action:actions[id]}]));
+export const DETAILS=Object.fromEntries(Object.entries(readRows(summaries,'summary')).map(([id,description])=>[id,{description:{...description,...topicDescriptions[id]},action:{...actions[id],...topicActions[id]}}]));

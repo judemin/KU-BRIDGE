@@ -3,6 +3,7 @@ import { useApp } from "../context.jsx";
 import { authErrorKey } from "../services/auth.js";
 import { communityService } from "../services/community.js";
 import PageLink from "../components/PageLink.jsx";
+import { LANGUAGES } from "../languages.js";
 import { useLocation, parseLocation } from "../navigation.js";
 import {
   COUNTRY_CODES,
@@ -61,12 +62,7 @@ function Preferences({ value, onChange, tx, lang, lockedId = false }) {
       <label>
         {tx("locale")}
         <select name="locale" value={value.locale} onChange={change("locale")}>
-          {[
-            ["en", "English"],
-            ["ko", "한국어"],
-            ["zh", "简体中文"],
-            ["ja", "日本語"],
-          ].map(([code, label]) => (
+          {LANGUAGES.map(([code, label]) => (
             <option value={code} key={code}>
               {label}
             </option>
